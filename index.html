@@ -27,7 +27,8 @@
   nav a { text-decoration: none; color: var(--secondary); }
   nav > a { color: var(--ink); font-weight: 500; }
   nav a:hover { color: var(--accent); }
-  nav span { display: flex; gap: 16px; }
+  nav span { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  #lang { color: var(--accent); font-weight: 500; }
 
   .hero { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; padding-bottom: 48px; }
   .hello { color: var(--accent); min-height: 27px; }
@@ -104,7 +105,7 @@
 <body>
 <nav>
   <a href="#home">Muna Thapa</a>
-  <span><a href="#work">Work</a><a href="#languages">Languages</a><a href="#contact">Contact</a></span>
+  <span><a href="#work">Work</a><a href="#languages">Languages</a><a href="#contact">Contact</a><button type="button" id="lang">Suomeksi</button></span>
 </nav>
 
 <header class="hero page" id="home">
@@ -204,38 +205,104 @@
 <footer>Helsinki, Finland · Nationality: Nepalese</footer>
 <a class="top" href="#home" aria-label="Back to top">↑</a>
 <script>
-  const levels = [
-    'A1: everyday phrases and simple introductions',
-    'A2: routine conversations about familiar things, such as shopping, family and work',
-    'B1: most everyday situations, including describing experiences and plans',
-    'B2: fairly easy conversation with fluent speakers, with clear and detailed explanations',
-    'C1: flexible use of the language for work and study',
-    'C2: understands practically everything with ease'
-  ];
-  document.querySelectorAll('.scale').forEach(scale => {
+  // English is the text in the page; this maps it to Finnish
+  const fi = {
+    'Work': 'Työ', 'Languages': 'Kielet', 'Contact': 'Yhteys',
+    'Teacher and cashier.': 'Opettaja ja kassamyyjä.',
+    'I am from Nepal and now live in Helsinki. I have taught up to grade 5 and worked as a shop cashier in Dubai.':
+      'Olen kotoisin Nepalista ja asun nyt Helsingissä. Olen opettanut 5. luokalle asti ja työskennellyt kassamyyjänä Dubaissa.',
+    'Call me': 'Soita minulle', 'Email': 'Sähköposti',
+    'I have worked as': 'Olen työskennellyt', 'Teacher': 'Opettaja', 'Shop cashier': 'Kassamyyjä',
+    'Synopsis': 'Lyhyesti', 'About me': 'Tietoa minusta',
+    'I speak Nepali as my mother tongue, English at B2 and Finnish at A2.2. I use Microsoft Word, Excel, PowerPoint and Access.':
+      'Äidinkieleni on nepali. Puhun englantia tasolla B2 ja suomea tasolla A2.2. Käytän Word-, Excel-, PowerPoint- ja Access-ohjelmia.',
+    'Career': 'Ura', 'Experience': 'Työkokemus',
+    'Jun 2022 – May 2023': '6/2022 – 5/2023', 'Apr 2019 – Mar 2022': '4/2019 – 3/2022', 'Feb 2014 – Feb 2016': '2/2014 – 2/2016',
+    'Lulu Hypermarket, Dubai, United Arab Emirates': 'Lulu Hypermarket, Dubai, Arabiemiirikunnat',
+    'Taught students up to grade 5': 'Opetin oppilaita 5. luokalle asti',
+    'Learning': 'Opinnot', 'Education': 'Koulutus', 'Higher Secondary School': 'Toisen asteen koulutus',
+    'Communication': 'Viestintä', 'Nepali': 'Nepali', 'English': 'Englanti', 'Finnish': 'Suomi',
+    'Mother tongue': 'Äidinkieli', 'B2, independent user': 'B2, itsenäinen kielenkäyttäjä', 'A2.2, basic user': 'A2.2, peruskielitaito',
+    'European (CEFR) levels, from A1 to C2. Tap a bar to see what a level means':
+      'Eurooppalaisen viitekehyksen (CEFR) tasot A1–C2. Napauta palkkia, niin näet, mitä taso tarkoittaa',
+    'Tools': 'Työkalut', 'Digital skills': 'Digitaidot',
+    'Say hello': 'Ota yhteyttä', 'Contact me': 'Yhteystiedot', 'Save contact': 'Tallenna yhteystieto',
+    'Helsinki, Finland · Nationality: Nepalese': 'Helsinki, Suomi · Kansalaisuus: Nepal'
+  };
+  const words = {
+    en: {
+      greetings: ['Namaste, my name is', 'Moi, minä olen'],
+      hint: 'Tap a city to see what happened there', notYet: 'Not yet. ', copy: 'Copy email', copied: 'Copied', failed: 'Copy failed', other: 'Suomeksi',
+      stories: { kathmandu: 'Taught at Eden Garden School, 2019 to 2022', dubai: 'Shop cashier at Lulu Hypermarket, 2022 to 2023', helsinki: 'Home now, with Finnish at A2.2' },
+      levels: ['A1: everyday phrases and simple introductions', 'A2: routine conversations about familiar things, such as shopping, family and work',
+        'B1: most everyday situations, including describing experiences and plans', 'B2: fairly easy conversation with fluent speakers, with clear and detailed explanations',
+        'C1: flexible use of the language for work and study', 'C2: understands practically everything with ease']
+    },
+    fi: {
+      greetings: ['Moi, minä olen', 'Namaste, nimeni on'],
+      hint: 'Napauta kaupunkia, niin näet, mitä siellä tapahtui', notYet: 'Ei vielä. ', copy: 'Kopioi sähköposti', copied: 'Kopioitu', failed: 'Kopiointi epäonnistui', other: 'In English',
+      stories: { kathmandu: 'Opettajana Eden Garden Schoolissa 2019–2022', dubai: 'Kassamyyjänä Lulu Hypermarketissa 2022–2023', helsinki: 'Nykyinen kotini, suomen taito A2.2' },
+      levels: ['A1: arkiset ilmaukset ja yksinkertainen esittäytyminen', 'A2: tavalliset keskustelut tutuista asioista, kuten ostoksista, perheestä ja työstä',
+        'B1: useimmat arjen tilanteet, myös kokemuksista ja suunnitelmista kertominen', 'B2: melko vaivaton keskustelu syntyperäisten kanssa sekä selkeät ja yksityiskohtaiset selitykset',
+        'C1: kielen joustava käyttö työssä ja opinnoissa', 'C2: ymmärtää vaivatta käytännössä kaiken']
+    }
+  };
+  let lang = 'en', city = '';
+  try { lang = localStorage.getItem('lang') || (navigator.language.startsWith('fi') ? 'fi' : 'en'); } catch {}
+  const asked = new URLSearchParams(location.search).get('lang');
+  if (words[asked]) lang = asked;
+  if (!words[lang]) lang = 'en';
+
+  const hello = document.querySelector('.hello'), hint = document.querySelector('.hint');
+  const copy = document.getElementById('copy'), toggle = document.getElementById('lang');
+
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode, en = node.textContent.trim();
+    if (fi[en] && !node.parentElement.closest('script, .hello')) texts.push({ node, en, raw: node.textContent });
+  }
+
+  const scales = [...document.querySelectorAll('.scale')].map(scale => {
     const bars = [...scale.children], text = scale.nextElementSibling, own = +scale.dataset.level;
-    const show = i => {
-      text.textContent = (i > own ? 'Not yet. ' : '') + levels[i];
+    let picked = own;
+    const show = (i = picked) => {
+      picked = i;
+      text.textContent = (i > own ? words[lang].notYet : '') + words[lang].levels[i];
       bars.forEach((bar, n) => bar.setAttribute('aria-pressed', n === i));
     };
     bars.forEach((bar, i) => bar.onclick = () => show(i));
-    show(own);
+    return show;
   });
 
   const stops = document.querySelectorAll('.route button');
-  const hint = document.querySelector('.hint');
-  const idle = hint.textContent;
-  const stories = {
-    kathmandu: 'Taught at Eden Garden School, 2019 to 2022',
-    dubai: 'Shop cashier at Lulu Hypermarket, 2022 to 2023',
-    helsinki: 'Home now, with Finnish at A2.2'
+  const showCity = () => {
+    stops.forEach(s => s.setAttribute('aria-pressed', s.dataset.city === city));
+    hint.textContent = words[lang].stories[city] || words[lang].hint;
+    document.querySelectorAll('.entry[data-city], .lang[data-city], .entry:not([data-city]), .lang:not([data-city])')
+      .forEach(el => el.classList.toggle('dim', !!city && el.dataset.city !== city));
   };
   stops.forEach(stop => stop.onclick = () => {
-    const city = stop.getAttribute('aria-pressed') === 'true' ? '' : stop.dataset.city;
-    stops.forEach(s => s.setAttribute('aria-pressed', s.dataset.city === city));
-    hint.textContent = stories[city] || idle;
-    document.querySelectorAll('.entry, .lang').forEach(el => el.classList.toggle('dim', !!city && el.dataset.city !== city));
+    city = city === stop.dataset.city ? '' : stop.dataset.city;
+    showCity();
   });
+
+  const apply = () => {
+    document.documentElement.lang = lang;
+    texts.forEach(({ node, en, raw }) => node.textContent = lang === 'fi' ? raw.replace(en, fi[en]) : raw);
+    toggle.textContent = words[lang].other;
+    toggle.lang = lang === 'fi' ? 'en' : 'fi';
+    copy.textContent = words[lang].copy;
+    hello.textContent = words[lang].greetings[0];
+    scales.forEach(show => show());
+    showCity();
+  };
+  toggle.onclick = () => {
+    lang = lang === 'en' ? 'fi' : 'en';
+    try { localStorage.setItem('lang', lang); } catch {}
+    apply();
+    restart();
+  };
 
   document.getElementById('save').onclick = () => {
     const card = ['BEGIN:VCARD', 'VERSION:3.0', 'N:Thapa;Muna;;;', 'FN:Muna Thapa', 'EMAIL:munathapa375@gmail.com', 'URL:https://munathapa375.github.io/', 'END:VCARD'].join('\r\n');
@@ -244,32 +311,36 @@
     link.download = 'muna-thapa.vcf';
     link.click();
   };
-  document.getElementById('copy').onclick = async e => {
-    const button = e.currentTarget;
+  copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText('munathapa375@gmail.com');
-      button.textContent = 'Copied';
+      copy.textContent = words[lang].copied;
     } catch {
-      button.textContent = 'Copy failed';
+      copy.textContent = words[lang].failed;
     }
-    setTimeout(() => button.textContent = 'Copy email', 2000);
+    setTimeout(() => copy.textContent = words[lang].copy, 2000);
   };
 
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // type one greeting, pause, erase it, then type the next
-    const hello = document.querySelector('.hello'), greetings = ['Namaste, my name is', 'Moi, minä olen'];
+  // type one greeting, pause, erase it, then type the next
+  let timer;
+  const restart = () => {
+    clearTimeout(timer);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let g = 0, n = 0, step = 1;
     const type = () => {
-      const words = greetings[g];
+      const greetings = words[lang].greetings, text = greetings[g];
       n += step;
-      hello.textContent = words.slice(0, n) + '|';
+      hello.textContent = text.slice(0, n) + '|';
       let wait = step > 0 ? 70 : 35;
-      if (n === words.length) { step = -1; wait = 1800; }
-      else if (n === 0) { step = 1; g = (g + 1) % greetings.length; wait = 300; }
-      setTimeout(type, wait);
+      if (n >= text.length) { step = -1; wait = 1800; }
+      else if (n <= 0) { step = 1; g = (g + 1) % greetings.length; wait = 300; }
+      timer = setTimeout(type, wait);
     };
     type();
-  }
+  };
+  apply();
+  restart();
+
   if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('js');
     const watch = new IntersectionObserver(list => list.forEach(item => {
