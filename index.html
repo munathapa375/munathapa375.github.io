@@ -8,14 +8,15 @@
 <meta name="description" content="Muna Thapa: teaching and shop cashier experience, based in Helsinki, Finland. Curriculum vitae.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=Fira+Code:wght@400;500&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root { --bg: #f5f8fc; --card: #ffffff; --ink: #0f1f33; --secondary: #40526a; --muted: #5f6f84; --line: #dbe4ef; --accent: #0b4aa2; --on-accent: #ffffff; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 88px; color-scheme: light; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.75 "Fira Code", ui-monospace, monospace; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.75 "Fira Code", "Noto Sans Devanagari", ui-monospace, monospace; }
   h1, h2, h3, p, ul { margin: 0; }
-  h1, h2, h3, .big { font-family: "Inter Tight", system-ui, sans-serif; letter-spacing: -.02em; }
+  h1, h2, h3, .big { font-family: "Inter Tight", "Noto Sans Devanagari", system-ui, sans-serif; letter-spacing: -.02em; }
+  :lang(ne) h1, :lang(ne) h2, :lang(ne) h3, :lang(ne) .big, :lang(ne) .eyebrow { letter-spacing: 0; }
   .page { max-width: 820px; margin: 0 auto; padding: 0 20px; }
   a { color: inherit; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -28,7 +29,7 @@
   nav > a { color: var(--ink); font-weight: 500; }
   nav a:hover { color: var(--accent); }
   nav span { display: flex; flex-wrap: wrap; gap: 4px 14px; }
-  #lang { font: inherit; color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; cursor: pointer; }
+  #lang { font: inherit; color: var(--accent); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0 6px; cursor: pointer; min-height: 36px; border-color: var(--accent); }
   #lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   .hero { min-height: 78svh; display: flex; flex-direction: column; justify-content: center; padding-top: 32px; padding-bottom: 48px; }
@@ -105,7 +106,7 @@
 <body>
 <nav>
   <a href="#home">Muna Thapa</a>
-  <span><a href="#work">Work</a><a href="#languages">Languages</a><a href="#contact">Contact</a><select id="lang" aria-label="Language"><option value="fi" lang="fi">Suomi</option><option value="en" lang="en">English</option></select></span>
+  <span><a href="#work">Work</a><a href="#languages">Languages</a><a href="#contact">Contact</a><select id="lang" aria-label="Language"><option value="fi" lang="fi">🇫🇮 Suomi</option><option value="en" lang="en">🇬🇧 English</option><option value="ne" lang="ne">🇳🇵 नेपाली</option></select></span>
 </nav>
 
 <header class="hero page" id="home">
@@ -205,7 +206,7 @@
 <footer>Helsinki, Finland · Nationality: Nepalese</footer>
 <a class="top" href="#home" aria-label="Back to top">↑</a>
 <script>
-  // English is the text in the page; this maps it to Finnish
+  // English is the text in the page; these map it to the other languages
   const fi = {
     'Work': 'Työ', 'Languages': 'Kielet', 'Contact': 'Yhteys',
     'Teacher and cashier.': 'Opettaja ja kassamyyjä.',
@@ -229,7 +230,42 @@
     'Say hello': 'Ota yhteyttä', 'Contact me': 'Yhteystiedot', 'Save contact': 'Tallenna yhteystieto',
     'Helsinki, Finland · Nationality: Nepalese': 'Helsinki, Suomi · Kansalaisuus: Nepal'
   };
+  const ne = {
+    'Work': 'काम', 'Languages': 'भाषा', 'Contact': 'सम्पर्क',
+    'Teacher and cashier.': 'शिक्षक र क्यासियर।',
+    'I am from Nepal and now live in Helsinki. I have taught up to grade 5 and worked as a shop cashier in Dubai.':
+      'म नेपालबाट हुँ र अहिले हेलसिन्कीमा बस्छु। मसँग कक्षा ५ सम्म पढाएको र दुबईमा क्यासियरको रूपमा काम गरेको अनुभव छ।',
+    'Call me': 'फोन गर्नुहोस्', 'Email': 'इमेल',
+    'I have worked as': 'मैले काम गरेको पद', 'Teacher': 'शिक्षक', 'Shop cashier': 'क्यासियर',
+    'Synopsis': 'छोटकरीमा', 'About me': 'मेरो बारेमा',
+    'I speak Nepali as my mother tongue, English at B2 and Finnish at A2.2. I use Microsoft Word, Excel, PowerPoint and Access.':
+      'मेरो मातृभाषा नेपाली हो। म B2 स्तरको अंग्रेजी र A2.2 स्तरको फिनिस बोल्छु। म Microsoft Word, Excel, PowerPoint र Access चलाउँछु।',
+    'Career': 'करियर', 'Experience': 'कार्य अनुभव',
+    'Jun 2022 – May 2023': 'जुन 2022 – मे 2023', 'Apr 2019 – Mar 2022': 'अप्रिल 2019 – मार्च 2022', 'Feb 2014 – Feb 2016': 'फेब्रुअरी 2014 – फेब्रुअरी 2016',
+    'Kathmandu': 'काठमाडौं', 'Dubai': 'दुबई', 'Helsinki': 'हेलसिन्की',
+    'Lulu Hypermarket, Dubai, United Arab Emirates': 'लुलु हाइपरमार्केट, दुबई, संयुक्त अरब इमिरेट्स',
+    'Eden Garden School, Kathmandu, Nepal': 'इडेन गार्डेन स्कुल, काठमाडौं, नेपाल',
+    'Taught students up to grade 5': 'कक्षा ५ सम्मका विद्यार्थीलाई अध्यापन',
+    'Learning': 'अध्ययन', 'Education': 'शिक्षा', 'Higher Secondary School': 'उच्च माध्यमिक शिक्षा',
+    'Shree Laxmi Narayan Higher Secondary School, Kavrepalanchok, Nepal': 'श्री लक्ष्मी नारायण उच्च माध्यमिक विद्यालय, काभ्रेपलाञ्चोक, नेपाल',
+    'Communication': 'सञ्चार', 'Nepali': 'नेपाली', 'English': 'अंग्रेजी', 'Finnish': 'फिनिस',
+    'Mother tongue': 'मातृभाषा', 'B2, independent user': 'B2, स्वतन्त्र प्रयोगकर्ता', 'A2.2, basic user': 'A2.2, आधारभूत प्रयोगकर्ता',
+    'European (CEFR) levels, from A1 to C2. Tap a bar to see what a level means':
+      'युरोपेली (CEFR) स्तर, A1 देखि C2 सम्म। स्तरको अर्थ हेर्न पट्टीमा थिच्नुहोस्',
+    'Tools': 'साधन', 'Digital skills': 'डिजिटल सीप',
+    'Say hello': 'कुरा गरौं', 'Contact me': 'मलाई सम्पर्क गर्नुहोस्', 'Save contact': 'सम्पर्क सेभ गर्नुहोस्',
+    'Helsinki, Finland · Nationality: Nepalese': 'हेलसिन्की, फिनल्याण्ड · राष्ट्रियता: नेपाली'
+  };
+  const dictionaries = { fi, ne };
   const words = {
+    ne: {
+      greetings: ['नमस्ते, मेरो नाम', 'Moi, minä olen'],
+      hint: 'के भयो हेर्न सहरमा थिच्नुहोस्', notYet: 'अझै पुगेको छैन। ', copy: 'इमेल कपी गर्नुहोस्', copied: 'कपी भयो', failed: 'कपी हुन सकेन',
+      stories: { kathmandu: 'इडेन गार्डेन स्कुलमा अध्यापन, 2019 देखि 2022', dubai: 'लुलु हाइपरमार्केटमा क्यासियर, 2022 देखि 2023', helsinki: 'अहिलेको घर, फिनिस A2.2' },
+      levels: ['A1: दैनिक प्रयोगका वाक्य र सामान्य परिचय', 'A2: किनमेल, परिवार र काम जस्ता परिचित विषयमा सामान्य कुराकानी',
+        'B1: धेरैजसो दैनिक अवस्था, अनुभव र योजना बताउन सक्ने', 'B2: भाषा राम्ररी बोल्नेहरूसँग सहज कुराकानी र स्पष्ट, विस्तृत व्याख्या',
+        'C1: काम र पढाइमा भाषाको लचिलो प्रयोग', 'C2: लगभग सबै कुरा सजिलै बुझ्ने']
+    },
     en: {
       greetings: ['Namaste, my name is', 'Moi, minä olen'],
       hint: 'Tap a city to see what happened there', notYet: 'Not yet. ', copy: 'Copy email', copied: 'Copied', failed: 'Copy failed',
@@ -260,7 +296,7 @@
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode, en = node.textContent.trim();
-    if (fi[en] && !node.parentElement.closest('script, .hello')) texts.push({ node, en, raw: node.textContent });
+    if (dictionaries.fi[en] || dictionaries.ne[en]) if (!node.parentElement.closest('script, .hello, select')) texts.push({ node, en, raw: node.textContent });
   }
 
   const scales = [...document.querySelectorAll('.scale')].map(scale => {
@@ -289,7 +325,7 @@
 
   const apply = () => {
     document.documentElement.lang = lang;
-    texts.forEach(({ node, en, raw }) => node.textContent = lang === 'fi' ? raw.replace(en, fi[en]) : raw);
+    texts.forEach(({ node, en, raw }) => node.textContent = dictionaries[lang]?.[en] ? raw.replace(en, dictionaries[lang][en]) : raw);
     toggle.value = lang;
     copy.textContent = words[lang].copy;
     hello.textContent = words[lang].greetings[0];
