@@ -4,151 +4,143 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muna Thapa — CV</title>
-<meta name="description" content="Muna Thapa — teacher and shop cashier based in Helsinki, Finland. Curriculum vitae.">
+<meta name="description" content="Muna Thapa: teaching and shop cashier experience, based in Helsinki, Finland. Curriculum vitae.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #faf7f4;
-    --card: #ffffff;
-    --text: #2b2a33;
-    --muted: #6b6878;
-    --accent: #b4476b;
-    --accent2: #e0875f;
-    --accent-soft: #f6e6ec;
-    --line: #e9e3e6;
-    --shadow: 0 6px 24px rgba(60, 30, 50, .07);
+    --paper: #fbfaf7;
+    --ink: #1d211f;
+    --secondary: #49504c;
+    --muted: #69706c;
+    --line: rgba(29, 33, 31, .12);
+    --accent: #1f5c48;
+    --on-accent: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #15131a;
-      --card: #211e27;
-      --text: #f0edf3;
-      --muted: #a9a4b5;
-      --accent: #e58aa8;
-      --accent2: #f0a27c;
-      --accent-soft: #35232c;
-      --line: #342f3b;
-      --shadow: 0 6px 24px rgba(0, 0, 0, .35);
+      --paper: #151716;
+      --ink: #eceeec;
+      --secondary: #bfc4c1;
+      --muted: #949b97;
+      --line: rgba(236, 238, 236, .14);
+      --accent: #86c7ac;
+      --on-accent: #10201a;
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
   body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.65 "Inter", system-ui, sans-serif;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 17px/1.55 "Source Sans 3", system-ui, sans-serif;
   }
+  .page { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+  h1, h2, h3, p, ul { margin: 0; }
 
-  /* hero */
-  .hero {
-    position: relative; overflow: hidden; color: #fff; text-align: center;
-    padding: 72px 16px 110px;
-    background: linear-gradient(135deg, #8e2f57 0%, #b4476b 45%, #e0875f 100%);
-  }
-  .hero::before, .hero::after {
-    content: ""; position: absolute; border-radius: 50%; filter: blur(2px);
-    background: rgba(255, 255, 255, .12);
-  }
-  .hero::before { width: 380px; height: 380px; top: -140px; left: -100px; }
-  .hero::after { width: 280px; height: 280px; bottom: -120px; right: -60px; background: rgba(255, 255, 255, .1); }
-  .hero > * { position: relative; z-index: 1; }
-  .avatar {
-    width: 132px; height: 132px; border-radius: 50%; margin: 0 auto 20px;
-    border: 4px solid rgba(255, 255, 255, .85); overflow: hidden;
-    background: rgba(255, 255, 255, .2); display: grid; place-items: center;
-    font: 700 46px "Fraunces", serif; box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
-  }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .hero h1 { font: 700 clamp(2.4rem, 8vw, 3.8rem)/1.05 "Fraunces", serif; margin: 0; letter-spacing: -0.02em; }
-  .tagline { margin: 10px 0 24px; opacity: .92; font-size: 1.1rem; }
-  .contact { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .contact a {
-    color: #fff; text-decoration: none; font-size: .95rem; font-weight: 500;
-    background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35);
-    padding: 9px 18px; border-radius: 999px; backdrop-filter: blur(6px);
-    transition: background .2s, transform .2s;
-  }
-  .contact a:hover { background: rgba(255, 255, 255, .32); transform: translateY(-2px); }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  h1 { font: 500 clamp(40px, 11vw, 60px)/1.04 "Source Serif 4", Georgia, serif; letter-spacing: -.01em; }
+  .lead { color: var(--secondary); font-size: 20px; line-height: 1.4; margin-top: 12px; }
+  .photo { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; flex: none; }
 
-  /* content */
-  .wrap { max-width: 780px; margin: -60px auto 0; padding: 0 16px 48px; position: relative; z-index: 2; }
-  section {
-    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
-    box-shadow: var(--shadow); padding: 24px 26px; margin-top: 18px;
-    animation: rise .6s ease both;
+  /* route: where Muna has been */
+  .route { list-style: none; padding: 0; margin: 24px 0 0; display: flex; max-width: 440px; }
+  .route li { flex: 1; position: relative; padding-top: 16px; font-size: 14px; color: var(--muted); }
+  .route li::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 8px; height: 8px;
+    border-radius: 50%; border: 1.5px solid var(--accent); background: var(--paper);
   }
-  section:nth-of-type(2) { animation-delay: .08s; }
-  section:nth-of-type(3) { animation-delay: .16s; }
-  section:nth-of-type(4) { animation-delay: .24s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { section { animation: none; } html { scroll-behavior: auto; } }
-  h2 {
-    margin: 0 0 16px; font: 700 1.35rem "Fraunces", serif;
-    display: flex; align-items: center; gap: 12px;
-  }
-  h2::after { content: ""; flex: 1; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); border-radius: 2px; }
+  .route li::after { content: ""; position: absolute; top: 3.5px; left: 12px; right: 4px; height: 1px; background: var(--accent); }
+  .route li:last-child { flex: none; color: var(--ink); }
+  .route li:last-child::before { background: var(--accent); }
+  .route li:last-child::after { display: none; }
 
-  .timeline { position: relative; padding-left: 26px; }
-  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-  .item { position: relative; }
-  .item + .item { margin-top: 22px; }
-  .item::before {
-    content: ""; position: absolute; left: -26px; top: 7px; width: 14px; height: 14px; border-radius: 50%;
-    background: var(--card); border: 3px solid var(--accent);
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
+    border-radius: 8px; border: 1px solid var(--accent); color: var(--accent);
+    font-weight: 600; text-decoration: none;
   }
-  .item h3 { margin: 0; font-size: 1.08rem; }
-  .org { color: var(--accent); font-weight: 600; font-size: .95rem; }
-  .meta { color: var(--muted); font-size: .88rem; }
-  .item ul { margin: 8px 0 0; padding-left: 20px; }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .address { color: var(--muted); font-size: 15px; margin-top: 12px; overflow-wrap: anywhere; }
 
-  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
-  .tags span {
-    background: var(--accent-soft); color: var(--accent); font-weight: 600;
-    padding: 6px 16px; border-radius: 999px; font-size: .92rem;
+  section { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; }
+  h2 { font: 500 22px/1.3 "Source Serif 4", Georgia, serif; color: var(--accent); margin-bottom: 20px; }
+  h3 { font-size: 18px; font-weight: 600; }
+  .entry { display: grid; grid-template-columns: 160px 1fr; gap: 4px 24px; }
+  .entry + .entry { margin-top: 24px; }
+  .when { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .where { color: var(--secondary); }
+  .entry ul { padding-left: 20px; margin-top: 4px; color: var(--secondary); }
+
+  .lang + .lang { margin-top: 20px; }
+  .lang-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .lang-head span { color: var(--secondary); font-size: 15px; }
+  .scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px; }
+  .scale i { height: 8px; border-radius: 4px; background: var(--line); }
+  .scale i.on { background: var(--accent); }
+  .axis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+  footer { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 560px) {
+    .page { padding: 32px 20px; }
+    .entry { grid-template-columns: 1fr; }
+    .when { order: 1; padding-top: 0; }
+    .top { flex-direction: column-reverse; }
   }
-  .langs { display: grid; gap: 14px; }
-  .lang { display: grid; grid-template-columns: 90px 1fr; gap: 12px; align-items: center; }
-  .lang b { font-weight: 600; }
-  .bar { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
-  .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
-  .lvl-label { color: var(--muted); font-size: .8rem; margin-top: 2px; }
-  .note { color: var(--muted); font-size: .82rem; margin: 14px 0 0; }
-
-  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 28px; }
-  @media (max-width: 480px) { section { padding: 20px 18px; } .lang { grid-template-columns: 70px 1fr; } }
   @media print {
-    .hero { color: #000; background: none; padding: 24px 0; }
-    .hero::before, .hero::after { display: none; }
-    .contact a { color: #000; background: none; border: 0; padding: 0 8px; }
-    .wrap { margin-top: 0; } section { box-shadow: none; break-inside: avoid; }
+    :root { --paper: #fff; --ink: #000; --secondary: #222; --muted: #444; --line: #ccc; --accent: #1f5c48; }
+    body { font-size: 12pt; }
+    .page { padding: 0; }
+    .actions { display: none; }
+    .entry, .lang { break-inside: avoid; }
+    .scale i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   }
 </style>
 </head>
 <body>
-  <header class="hero">
-    <!-- Drop a photo named photo.jpg next to this file to replace the initials -->
-    <div class="avatar"><img src="photo.jpg" alt="Muna Thapa" onerror="this.replaceWith('MT')"></div>
-    <h1>Muna Thapa</h1>
-    <p class="tagline">Teacher &amp; customer service · Helsinki, Finland</p>
-    <div class="contact">
-      <a href="mailto:munathapa375@gmail.com">✉ munathapa375@gmail.com</a>
+<div class="page">
+  <header>
+    <div class="top">
+      <div>
+        <h1>Muna Thapa</h1>
+        <p class="lead">Experience in teaching and shop cashier work, now living in Helsinki</p>
+      </div>
+      <!-- Add photo.jpg next to this file to show a photo -->
+      <img class="photo" src="photo.jpg" alt="Muna Thapa" onerror="this.remove()">
     </div>
+    <ol class="route" aria-label="Kathmandu, then Dubai, now Helsinki">
+      <li>Kathmandu</li>
+      <li>Dubai</li>
+      <li>Helsinki</li>
+    </ol>
+    <div class="actions">
+      <a class="btn" href="mailto:munathapa375@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Email
+      </a>
+    </div>
+    <p class="address">munathapa375@gmail.com</p>
   </header>
 
-  <main class="wrap">
+  <main>
     <section>
       <h2>Work experience</h2>
-      <div class="timeline">
-        <div class="item">
+      <div class="entry">
+        <p class="when">Jun 2022 – May 2023</p>
+        <div>
           <h3>Shop cashier</h3>
-          <div class="org">Lulu Hypermarket</div>
-          <div class="meta">Dubai, United Arab Emirates · Jun 2022 – May 2023</div>
+          <p class="where">Lulu Hypermarket, Dubai, United Arab Emirates</p>
         </div>
-        <div class="item">
+      </div>
+      <div class="entry">
+        <p class="when">Apr 2019 – Mar 2022</p>
+        <div>
           <h3>Teacher</h3>
-          <div class="org">Eden Garden School</div>
-          <div class="meta">Kathmandu, Nepal · Apr 2019 – Mar 2022</div>
+          <p class="where">Eden Garden School, Kathmandu, Nepal</p>
           <ul><li>Taught students up to grade 5</li></ul>
         </div>
       </div>
@@ -156,31 +148,39 @@
 
     <section>
       <h2>Education</h2>
-      <div class="timeline">
-        <div class="item">
+      <div class="entry">
+        <p class="when">Feb 2014 – Feb 2016</p>
+        <div>
           <h3>Higher Secondary School</h3>
-          <div class="org">Shree Laxmi Narayan Higher Secondary School</div>
-          <div class="meta">Kavrepalanchok, Nepal · Feb 2014 – Feb 2016</div>
+          <p class="where">Shree Laxmi Narayan Higher Secondary School, Kavrepalanchok, Nepal</p>
         </div>
       </div>
     </section>
 
     <section>
       <h2>Languages</h2>
-      <p style="margin:0 0 14px"><strong>Mother tongue:</strong> Nepali</p>
-      <div class="langs">
-        <div class="lang"><b>English</b><div><div class="bar"><i style="width:66%"></i></div><div class="lvl-label">B2 · Independent user</div></div></div>
-        <div class="lang"><b>Finnish</b><div><div class="bar"><i style="width:40%"></i></div><div class="lvl-label">A2.2 · Basic user</div></div></div>
+      <div class="lang">
+        <div class="lang-head"><h3>Nepali</h3><span>Mother tongue</span></div>
       </div>
-      <p class="note">Levels: A1–A2 basic · B1–B2 independent · C1–C2 proficient</p>
+      <div class="lang">
+        <div class="lang-head"><h3>English</h3><span>B2, independent user</span></div>
+        <div class="scale" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      </div>
+      <div class="lang">
+        <div class="lang-head"><h3>Finnish</h3><span>A2.2, basic user</span></div>
+        <div class="scale" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="axis" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+      <p class="note">European (CEFR) levels, from A1 to C2</p>
     </section>
 
     <section>
       <h2>Digital skills</h2>
-      <div class="tags"><span>Microsoft Word</span><span>Excel</span><span>PowerPoint</span><span>Access</span></div>
+      <p>Microsoft Word, Excel, PowerPoint and Access</p>
     </section>
-
-    <footer>Nationality: Nepalese</footer>
   </main>
+
+  <footer>Nationality: Nepalese</footer>
+</div>
 </body>
 </html>
